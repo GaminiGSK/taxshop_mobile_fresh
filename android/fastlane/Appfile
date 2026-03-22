@@ -1,0 +1,2 @@
+json_key_file("../google-play-key.json") # Path to your service account json
+package_name("com.gksmart.taxshop.taxshop_mobile") # Your production application ID

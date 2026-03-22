@@ -1,0 +1,25 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build and upload to Google Play Internal Testing"
+  lane :internal do
+    # Build the App Bundle (AAB)
+    sh("flutter build appbundle --release")
+    
+    # Upload to Play Store
+    upload_to_play_store(
+      track: 'internal',
+      aab: '../build/app/outputs/bundle/release/app-release.aab'
+    )
+  end
+
+  desc "Promote Internal to Production"
+  lane :promote_to_production do
+    upload_to_play_store(
+      track: 'production',
+      track_promote_to: 'production',
+      skip_upload_apk: true,
+      skip_upload_aab: true
+    )
+  end
+end
